@@ -4,7 +4,7 @@
     <TargetFramework>net7.0-windows</TargetFramework>
     <UseWpf>true</UseWpf>
     <AssemblyName>Flow.Launcher.Plugin.Snippets</AssemblyName>
-    <Version>3.0.2</Version>
+    <Version>3.0.3</Version>
     <PackageId>Flow.Launcher.Plugin.Snippets</PackageId>
     <Authors>yu-xiaoyao</Authors>
     <PackageProjectUrl>https://github.com/lgg/Flow.Launcher.Plugin.Snippets</PackageProjectUrl>

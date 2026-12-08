@@ -44,6 +44,7 @@ public partial class SettingPanel : UserControl
             CbSearchFolderMode.Items.Add(_context.API.GetTranslation($"snippets_plugin_search_folder_mode_{i}"));
         CbSearchFolderMode.SelectedIndex = (int)_settings.SearchFolderMode;
 
+        CbAlwaysShowQuickActions.IsChecked = _settings.AlwaysShowQuickActions;
         CbDisplayFolder.IsChecked = _settings.DisplayFolder;
         if (_settings.DisplayFolder)
         {
@@ -202,6 +203,15 @@ public partial class SettingPanel : UserControl
         }
     }
 
+
+    private void AlwaysShowQuickActions_OnChanged(object sender, RoutedEventArgs e)
+    {
+        if (sender is not CheckBox checkBox) return;
+        var enabled = checkBox.IsChecked == true;
+        if (_settings.AlwaysShowQuickActions == enabled) return;
+        _settings.AlwaysShowQuickActions = enabled;
+        _context.API.SavePluginSettings();
+    }
 
     private void DisplayFolder_Checked(object sender, RoutedEventArgs e)
     {

@@ -74,6 +74,8 @@ Download the fork's package from [Releases](https://github.com/lgg/Flow.Launcher
 
 ### Search & Display
 
+- **Always show Manage and Add Snippet in the initial list** (off by default): enable this to keep both quick actions at the top of the initial `sp` list, even when snippets already exist. With it disabled, they appear only when the library is empty. Text and folder searches are unchanged.
+
 **Demo Data**
 
 1. dev-pass
