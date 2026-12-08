@@ -19,7 +19,17 @@ public class Settings : BaseModel
     /// <summary>
     /// copy method
     /// </summary>
-    public int CopyMethod { get; set; }
+    public int CopyMethod { get; set; } = (int)Util.ClipboardUtils.CopyMethod.Win32;
+
+    public bool ReliableClipboardMigrated { get; set; }
+
+    internal bool MigrateClipboardBackend()
+    {
+        if (ReliableClipboardMigrated) return false;
+        CopyMethod = (int)Util.ClipboardUtils.CopyMethod.Win32;
+        ReliableClipboardMigrated = true;
+        return true;
+    }
 
     /// <summary>
     /// Enable Auto Paste Feature

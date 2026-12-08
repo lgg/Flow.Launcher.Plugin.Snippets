@@ -2,9 +2,11 @@ name: Build windows plugin package
 
 on:
   push:
-    branches: [ "main" ]
-    tags:
-      - '*'
+    branches: [main]
+    tags: ['v*']
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -15,29 +17,48 @@ jobs:
       with:
         fetch-depth: 0
 
-    - name: Install .NET SDK
+    - name: Install .NET SDKs
       uses: actions/setup-dotnet@v5
       with:
-        dotnet-version: 7.0.x
+        dotnet-version: |
+          7.0.x
+          8.0.x
 
-    - name: Setup MSBuild.exe
-      uses: microsoft/setup-msbuild@v3
+    - name: Run regression suite
+      run: dotnet run --project TestCodeProject/TestCodeProject.csproj -c Release
 
     - name: Execute release.ps1
       run: ./release.ps1
 
-    - name: Upload build artifacts
-      uses: actions/upload-artifact@v7
-      if: github.ref_type == 'tag'
-      with:
-        name: Snippets
-        path: Flow.Launcher.Plugin.Snippets/bin/Snippets.zip
+    - name: Determine release version
+      id: version
+      shell: pwsh
+      env:
+        BEFORE_SHA: ${{ github.event.before }}
+      run: |
+        $manifest = 'Flow.Launcher.Plugin.Snippets/plugin.json'
+        $version = (Get-Content $manifest -Raw | ConvertFrom-Json).Version
+        $tag = "v$version"
+        if ($env:GITHUB_REF_TYPE -eq 'tag') {
+          if ($env:GITHUB_REF_NAME -ne $tag) { throw "Tag must match manifest version $tag" }
+          $publish = $true
+        } else {
+          $old = git show "${env:BEFORE_SHA}:$manifest"
+          if ($LASTEXITCODE -ne 0) { throw 'Cannot determine previous plugin version' }
+          $publish = ($old | Out-String | ConvertFrom-Json).Version -ne $version
+        }
+        "tag=$tag" >> $env:GITHUB_OUTPUT
+        "publish=$($publish.ToString().ToLowerInvariant())" >> $env:GITHUB_OUTPUT
 
-    - name: Release artifacts
+    - name: Release plugin package
       uses: softprops/action-gh-release@v3
-      if: github.ref_type == 'tag'
-      # prerelease: 
+      if: steps.version.outputs.publish == 'true'
       with:
+        tag_name: ${{ steps.version.outputs.tag }}
+        target_commitish: ${{ github.sha }}
+        name: ${{ steps.version.outputs.tag }}
+        generate_release_notes: true
         files: Flow.Launcher.Plugin.Snippets/bin/Snippets.zip
+        fail_on_unmatched_files: true
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

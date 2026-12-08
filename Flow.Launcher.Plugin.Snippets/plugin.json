@@ -4,9 +4,9 @@
   "Name": "Snippets",
   "Description": "Manage name/value snippets with auto-paste and clipboard support",
   "Author": "yu-xiaoyao",
-  "Version": "3.0.1",
+  "Version": "3.0.2",
   "Language": "csharp",
-  "Website": "https://github.com/yu-xiaoyao/Flow.Launcher.Plugin.Snippets",
+  "Website": "https://github.com/lgg/Flow.Launcher.Plugin.Snippets",
   "IcoPath": "Images\\Snippets.png",
   "ExecuteFileName": "Flow.Launcher.Plugin.Snippets.dll"
 }
