@@ -44,9 +44,11 @@ internal static class ClipboardRegressionTests
             Check(ClipboardUtils.IsTransientOpenError(5) && ClipboardUtils.IsTransientOpenError(170)
                 && !ClipboardUtils.IsTransientOpenError(6), "transient errors only");
             ClipboardUtils.RunOnSta(() => Check(Thread.CurrentThread.GetApartmentState() == ApartmentState.STA, "STA"));
+            Task.Run(() => ClipboardUtils.RunOnSta(() =>
+                Check(Thread.CurrentThread.GetApartmentState() == ApartmentState.STA, "MTA to STA"))).GetAwaiter().GetResult();
             try
             {
-                ClipboardUtils.RunOnSta(() => throw failure);
+                Task.Run(() => ClipboardUtils.RunOnSta(() => throw failure)).GetAwaiter().GetResult();
                 throw new Exception("expected worker failure");
             }
             catch (InvalidOperationException ex) when (ReferenceEquals(ex, failure)) { }

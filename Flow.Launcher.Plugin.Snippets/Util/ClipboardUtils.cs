@@ -57,6 +57,12 @@ public class ClipboardUtils
 
     internal static void RunOnSta(Action action)
     {
+        if (Thread.CurrentThread.GetApartmentState() == ApartmentState.STA)
+        {
+            action();
+            return;
+        }
+
         ExceptionDispatchInfo failure = null;
         var thread = new Thread(() =>
         {
