@@ -67,22 +67,16 @@ namespace Flow.Launcher.Plugin.Snippets
         {
             if (string.IsNullOrEmpty(query.Search))
             {
-                // search text is empty, ListRecent 
-
-                // return _snippetManage.List().Select(sm => _modelToResult(query, sm)).ToList();
                 var allSnips = _snippetManage.ListRecent();
-                if (allSnips.Count == 0)
+                var recentResults = new List<Result>();
+                if (allSnips.Count == 0 || _settings.AlwaysShowQuickActions)
                 {
-                    // show open setting and add dialog
-                    return new List<Result>
-                    {
-                        _buildManageResult(query),
-                        _buildAddDialogResult(query),
-                    };
+                    recentResults.Add(_buildManageResult(query));
+                    recentResults.Add(_buildAddDialogResult(query));
                 }
 
-                // has data
-                return allSnips.Select(sm => _modelToResult(query, sm)).ToList();
+                recentResults.AddRange(allSnips.Select(sm => _modelToResult(query, sm)));
+                return recentResults;
             }
 
             var mode = _settings.SearchFolderMode;
