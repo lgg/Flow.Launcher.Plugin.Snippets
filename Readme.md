@@ -53,9 +53,12 @@ A snippets plugin for the [Flow launcher](https://github.com/Flow-Launcher/Flow.
 
 #### Copy Method
 
-- `0. Flow Launcher API` : use Flow Launcher Plugin `PluginInitContext.API.CopyToClipboard`
-- `1. Dotnet API` : use .net `System.Windows.Clipboard.SetText()`
-- `2. Win32 Native API` : use `kernel32.dll` and `user32.dll` method Copy Text to Clipboard
+- `2. Win32 Native API (recommended)`: reliable Unicode copy using a real clipboard owner and bounded retries when another application holds the clipboard.
+- `0. Flow Launcher API` and `1. Dotnet API`: optional compatibility backends.
+
+Existing installations switch to the recommended native backend once when upgrading to v3.0.2; subsequent manual selections are preserved. If copying fails, the plugin reports the error and does not auto-paste stale clipboard contents on the native or .NET backend.
+
+Download the fork's package from [Releases](https://github.com/lgg/Flow.Launcher.Plugin.Snippets/releases).
 
 #### Enable Auto Paste
 

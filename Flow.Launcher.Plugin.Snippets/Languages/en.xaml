@@ -82,6 +82,7 @@
     <system:String x:Key="snippets_plugin_auto_paste_delay_ms">Auto Paste Delay(Mills)</system:String>
     <system:String x:Key="snippets_plugin_auto_paste_method">Auto Paste Method</system:String>
     <system:String x:Key="snippets_plugin_copy_method">Copy Method</system:String>
+    <system:String x:Key="snippets_plugin_copy_failed">Could not copy the snippet to the clipboard. Please try again.</system:String>
 
     <system:String x:Key="snippets_plugin_keyword_match_mode">Keyword Match Mode</system:String>
     <system:String x:Key="snippets_plugin_keyword_like">Continuous matching(Like)</system:String>

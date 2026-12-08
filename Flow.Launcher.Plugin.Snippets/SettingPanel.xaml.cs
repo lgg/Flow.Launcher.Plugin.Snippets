@@ -66,8 +66,9 @@ public partial class SettingPanel : UserControl
         // ClipboardUtils.CopyMethod
         ComboBoxCopyMethod.Items.Add("0. Flow Launcher API");
         ComboBoxCopyMethod.Items.Add("1. Dotnet API");
-        ComboBoxCopyMethod.Items.Add("2. Win32 Native API");
-        ComboBoxCopyMethod.SelectedIndex = _settings.CopyMethod >= 3 ? 0 : _settings.CopyMethod;
+        ComboBoxCopyMethod.Items.Add("2. Win32 Native API (recommended)");
+        ComboBoxCopyMethod.SelectedIndex = Enum.IsDefined(typeof(ClipboardUtils.CopyMethod), _settings.CopyMethod)
+            ? _settings.CopyMethod : (int)ClipboardUtils.CopyMethod.Win32;
 
         // Auto Paste
         AutoPasteConfigPanel.IsEnabled = _settings.AutoPasteEnabled;
